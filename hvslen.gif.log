@@ -1,0 +1,21 @@
+C:/Program Files/Krita (x64)/bin/ffmpeg.exe -hide_banner -y -y -r 24 -start_number 0 -start_number_range 1 -i C:/Users/Administrator/Downloads/frame%04d.png -i C:/Users/Administrator/Downloads/KritaTempPalettegen_%06d.png -lavfi [0:v][1:v]paletteuse=dither=sierra2_4a:diff_mode=none -f gif -loop 0 -gifflags +transdiff C:/Users/Administrator/Downloads/hvslen.gif
+=====================================================
+Input #0, image2, from 'C:/Users/Administrator/Downloads/frame%04d.png':
+  Duration: 00:00:04.04, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/unknown/unknown), 848x1264 [SAR 2834:2834 DAR 53:79], 25 fps, 25 tbr, 25 tbn
+Input #1, image2, from 'C:/Users/Administrator/Downloads/KritaTempPalettegen_%06d.png':
+  Duration: 00:00:00.04, start: 0.000000, bitrate: N/A
+  Stream #1:0: Video: png, rgba(pc, gbr/unknown/unknown), 16x16 [SAR 1:1 DAR 1:1], 25 fps, 25 tbr, 25 tbn
+Stream mapping:
+  Stream #0:0 (png) -> paletteuse
+  Stream #1:0 (png) -> paletteuse
+  paletteuse:default -> Stream #0:0 (gif)
+Press [q] to stop, [?] for help
+Output #0, gif, to 'C:/Users/Administrator/Downloads/hvslen.gif':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0: Video: gif, pal8(pc, gbr/unknown/unknown, progressive), 848x1264 [SAR 1:1 DAR 53:79], q=2-31, 200 kb/s, 24 fps, 100 tbn
+    Metadata:
+      encoder         : Lavc62.11.100 gif
+frame=   18 fps=0.0 q=-0.0 size=    2048KiB time=00:00:00.75 bitrate=22369.6kbits/s speed=1.46x elapsed=0:00:00.51    frame=   42 fps= 41 q=-0.0 size=    5120KiB time=00:00:01.75 bitrate=23967.5kbits/s speed=1.72x elapsed=0:00:01.01    frame=   66 fps= 43 q=-0.0 size=    8448KiB time=00:00:02.75 bitrate=25165.8kbits/s speed= 1.8x elapsed=0:00:01.52    frame=   92 fps= 45 q=-0.0 size=   11776KiB time=00:00:03.83 bitrate=25165.8kbits/s speed=1.89x elapsed=0:00:02.03    [out#0/gif @ 0000024f3de2dd40] video:13424KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000145%
+frame=  101 fps= 46 q=-0.0 Lsize=   13424KiB time=00:00:04.20 bitrate=26131.7kbits/s speed=1.92x elapsed=0:00:02.19    
