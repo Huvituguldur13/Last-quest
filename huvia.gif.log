@@ -1,0 +1,21 @@
+C:/Program Files/Krita (x64)/bin/ffmpeg.exe -hide_banner -y -y -r 24 -start_number 0 -start_number_range 1 -i C:/Users/Administrator/Downloads/frame%04d.png -i C:/Users/Administrator/Downloads/KritaTempPalettegen_%06d.png -lavfi [0:v][1:v]paletteuse=dither=sierra2_4a:diff_mode=none -f gif -loop 0 -gifflags +transdiff C:/Users/Administrator/Downloads/huvia.gif
+=====================================================
+Input #0, image2, from 'C:/Users/Administrator/Downloads/frame%04d.png':
+  Duration: 00:00:04.04, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/unknown/unknown), 848x1264 [SAR 2834:2834 DAR 53:79], 25 fps, 25 tbr, 25 tbn
+Input #1, image2, from 'C:/Users/Administrator/Downloads/KritaTempPalettegen_%06d.png':
+  Duration: 00:00:00.04, start: 0.000000, bitrate: N/A
+  Stream #1:0: Video: png, rgba(pc, gbr/unknown/unknown), 16x16 [SAR 1:1 DAR 1:1], 25 fps, 25 tbr, 25 tbn
+Stream mapping:
+  Stream #0:0 (png) -> paletteuse
+  Stream #1:0 (png) -> paletteuse
+  paletteuse:default -> Stream #0:0 (gif)
+Press [q] to stop, [?] for help
+Output #0, gif, to 'C:/Users/Administrator/Downloads/huvia.gif':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0: Video: gif, pal8(pc, gbr/unknown/unknown, progressive), 848x1264 [SAR 1:1 DAR 53:79], q=2-31, 200 kb/s, 24 fps, 100 tbn
+    Metadata:
+      encoder         : Lavc62.11.100 gif
+frame=   17 fps=0.0 q=-0.0 size=    2304KiB time=00:00:00.70 bitrate=26646.2kbits/s speed=1.38x elapsed=0:00:00.51    frame=   39 fps= 38 q=-0.0 size=    5888KiB time=00:00:01.62 bitrate=29682.8kbits/s speed= 1.6x elapsed=0:00:01.01    frame=   61 fps= 40 q=-0.0 size=    9472KiB time=00:00:02.54 bitrate=30529.0kbits/s speed=1.67x elapsed=0:00:01.52    frame=   85 fps= 42 q=-0.0 size=   13568KiB time=00:00:03.54 bitrate=31383.3kbits/s speed=1.75x elapsed=0:00:02.02    [out#0/gif @ 0000017c5ce0cec0] video:16615KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000118%
+frame=  101 fps= 43 q=-0.0 Lsize=   16615KiB time=00:00:04.20 bitrate=32343.3kbits/s speed=1.78x elapsed=0:00:02.36    
