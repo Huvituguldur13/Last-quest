@@ -1,0 +1,695 @@
+
+/* ==========================================
+   1. GENERAL SETTINGS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: Tahoma, Arial, sans-serif;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. WINDOWS STARTUP
+========================================== */
+
+#boot-screen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.windows-logo {
+    width: 100px;
+    height: 100px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+
+    transform: skewY(-8deg);
+    margin-bottom: 35px;
+}
+
+.windows-logo div:nth-child(1) {
+    background: #f35325;
+}
+
+.windows-logo div:nth-child(2) {
+    background: #81bc06;
+}
+
+.windows-logo div:nth-child(3) {
+    background: #05a6f0;
+}
+
+.windows-logo div:nth-child(4) {
+    background: #ffba08;
+}
+
+#boot-screen p {
+    font-size: 14px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.loading-bar {
+    width: 180px;
+    height: 12px;
+    border: 1px solid #777;
+    overflow: hidden;
+    padding: 2px;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0;
+    background: #2374d8;
+    animation: loading 3.5s linear forwards;
+}
+
+@keyframes loading {
+    to {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   3. DESKTOP
+========================================== */
+
+#desktop-screen {
+    position: fixed;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   4. NORMAL DESKTOP ICONS
+========================================== */
+
+.icon-col {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+    bottom: 55px;
+
+    display: grid;
+
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, 105px);
+    grid-auto-columns: 105px;
+
+    column-gap: 8px;
+    row-gap: 5px;
+
+    align-content: start;
+}
+
+.desktop-icon {
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+    padding: 5px;
+
+    text-align: center;
+    cursor: pointer;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    overflow: hidden;
+    user-select: none;
+}
+
+.desktop-icon.fake {
+    cursor: default;
+}
+
+.desktop-icon:hover,
+.desktop-icon:focus-visible {
+    background: rgba(49,106,197,0.45);
+    border-color: rgba(255,255,255,0.5);
+    outline: none;
+}
+
+.emo {
+    font-size: 46px;
+    line-height: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.label {
+    color: white;
+    font-size: 12px;
+    line-height: 15px;
+
+    text-shadow: 1px 1px 3px black;
+
+    width: 100%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   5. THE DAY WE MET ICON
+========================================== */
+
+.special-game-icon {
+    position: absolute;
+
+    top: 20px;
+    right: 35px;
+
+    width: 115px;
+    height: 105px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+    padding: 5px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    color: white;
+    text-align: center;
+
+    transition: 0.2s;
+    user-select: none;
+}
+
+.special-game-icon img {
+    width: 64px;
+    height: 64px;
+
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.special-game-icon span {
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 15px;
+
+    text-shadow: 1px 1px 3px black;
+}
+
+.special-game-icon:hover,
+.special-game-icon:focus-visible {
+    background: rgba(49,106,197,0.45);
+    border-color: rgba(255,255,255,0.5);
+    outline: none;
+}
+
+
+/* ==========================================
+   6. TASKBAR
+========================================== */
+
+.taskbar {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 42px;
+
+    background: linear-gradient(
+        to bottom,
+        #3c8cf0,
+        #1556b0
+    );
+
+    border-top: 2px solid #70b7ff;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8px;
+}
+
+.start-menu {
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+    padding: 0 12px;
+
+    background: linear-gradient(
+        to bottom,
+        #65c94c,
+        #278b22
+    );
+
+    border-radius: 0 12px 12px 0;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.start-menu img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.taskbar-time {
+    color: white;
+    font-size: 12px;
+
+    padding: 8px 12px;
+
+    background: rgba(0,0,0,0.15);
+
+    border-left: 1px solid rgba(255,255,255,0.3);
+}
+
+
+/* ==========================================
+   7. CHARACTER SELECT
+========================================== */
+
+#character-screen {
+    position: fixed;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(15,12,40,0.85),
+        rgba(20,15,50,0.95)
+    );
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    overflow-y: auto;
+}
+
+#character-screen h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+#character-screen > p {
+    font-size: 15px;
+    color: #d5d5e8;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.character-list {
+    display: grid;
+
+    grid-template-columns: repeat(5, 150px);
+
+    justify-content: center;
+    gap: 22px;
+}
+
+.character-option {
+    width: 150px;
+    height: 190px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    color: white;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.character-option img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.character-option:hover {
+    background: rgba(255,255,255,0.17);
+    transform: translateY(-5px);
+}
+
+.character-option.selected {
+    border: 3px solid #65b8ff;
+    background: rgba(65,140,255,0.25);
+    box-shadow: 0 0 18px rgba(65,140,255,0.5);
+}
+
+
+/* ==========================================
+   8. STORY SCREEN
+========================================== */
+
+#story-screen {
+    position: fixed;
+    inset: 0;
+
+    background: #111;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* BACKGROUND IMAGE */
+
+#sceneBackground {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #111;
+
+    z-index: 1;
+
+    animation: sceneAppear 0.8s ease;
+}
+
+@keyframes sceneAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   9. STORY CHARACTER
+========================================== */
+
+#storyCharacter {
+    position: absolute;
+
+    z-index: 3;
+
+    bottom: 5%;
+    left: 50%;
+
+    width: 300px;
+    height: 350px;
+
+    object-fit: contain;
+
+    transform: translateX(-50%);
+
+    display: none;
+}
+
+
+/* CHARACTER KNOCKING */
+
+.knocking-character {
+    animation: knockDoor 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes knockDoor {
+
+    from {
+        transform: translateX(-50%) translateX(-8px);
+    }
+
+    to {
+        transform: translateX(-50%) translateX(8px);
+    }
+
+}
+
+
+/* CHARACTER ENTERING */
+
+.entering-character {
+    animation: characterEnter 1.2s ease forwards;
+}
+
+@keyframes characterEnter {
+
+    from {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(-120px) scale(0.7);
+        opacity: 0;
+    }
+
+}
+
+
+/* CHARACTER INSIDE ROOM */
+
+.room-character {
+    display: block !important;
+
+    animation: roomAppear 1s ease forwards;
+}
+
+@keyframes roomAppear {
+
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   10. STORY CAPTION
+========================================== */
+
+.story-caption {
+    position: absolute;
+
+    z-index: 5;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(85%, 700px);
+
+    padding: 18px 25px;
+
+    background: rgba(0,0,0,0.78);
+
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+
+    color: white;
+
+    text-align: center;
+    font-size: 18px;
+
+    text-shadow: 1px 1px 3px black;
+}
+
+
+/* ==========================================
+   11. NEXT BUTTON
+========================================== */
+
+#storyNextButton {
+    position: absolute;
+
+    z-index: 10;
+
+    right: 30px;
+    bottom: 110px;
+
+    padding: 13px 24px;
+
+    background: linear-gradient(
+        to bottom,
+        #438ce8,
+        #1556b0
+    );
+
+    color: white;
+
+    border: 1px solid #9bcaff;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#storyNextButton:hover {
+    background: #65a8ff;
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   12. RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .character-list {
+        grid-template-columns: repeat(3, 130px);
+        gap: 15px;
+    }
+
+    .character-option {
+        width: 130px;
+        height: 165px;
+    }
+
+    .character-option img {
+        width: 90px;
+        height: 90px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .special-game-icon {
+        right: 15px;
+        top: 15px;
+    }
+
+    .icon-col {
+        grid-template-rows: repeat(6, 90px);
+        grid-auto-columns: 90px;
+        column-gap: 3px;
+    }
+
+    .desktop-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .emo {
+        font-size: 38px;
+    }
+
+    .label {
+        font-size: 11px;
+    }
+
+    #storyCharacter {
+        width: 220px;
+        height: 270px;
+    }
+
+    .story-caption {
+        font-size: 14px;
+        bottom: 15px;
+    }
+
+    #storyNextButton {
+        right: 15px;
+        bottom: 90px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .character-list {
+        grid-template-columns: repeat(2, 125px);
+    }
+
+    #character-screen h1 {
+        font-size: 22px;
+    }
+
+}

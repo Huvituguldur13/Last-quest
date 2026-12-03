@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Day We Met</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- WINDOWS STARTUP -->
+
+<div id="boot-screen">
+
+    <div class="windows-logo">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <p>Эхэлж байна...</p>
+
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+
+</div>
+
+
+<!-- DESKTOP -->
+
+<div id="desktop-screen" class="hidden">
+
+    <div class="icon-col">
+
+        <div class="desktop-icon fake">
+            <span class="emo">🖥️</span>
+            <span class="label">Миний компьютер</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📂</span>
+            <span class="label">Миний баримтууд</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🗑️</span>
+            <span class="label">Хогийн сав</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🌐</span>
+            <span class="label">Internet Explorer</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🎧</span>
+            <span class="label">Audacity</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📁</span>
+            <span class="label">Шинэ хавтас</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🎨</span>
+            <span class="label">Paint</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">💣</span>
+            <span class="label">Minesweeper</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📷</span>
+            <span class="label">Вэб камер</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📀</span>
+            <span class="label">Видео тоглуулагч</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📄</span>
+            <span class="label">Microsoft Word</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📝</span>
+            <span class="label">Notepad</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🧮</span>
+            <span class="label">Calculator</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🎵</span>
+            <span class="label">Windows Media Player</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📅</span>
+            <span class="label">Calendar</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">⚙️</span>
+            <span class="label">Settings</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">🎮</span>
+            <span class="label">Games</span>
+        </div>
+
+        <div class="desktop-icon fake">
+            <span class="emo">📧</span>
+            <span class="label">Outlook Express</span>
+        </div>
+
+    </div>
+
+
+    <!-- GAME ICON -->
+
+    <div class="special-game-icon" id="gameIcon" tabindex="0">
+
+        <img data-img="game-icon.jpg" alt="The Day We Met">
+
+        <span>The Day We Met</span>
+
+    </div>
+
+
+    <!-- TASKBAR -->
+
+    <div class="taskbar">
+
+        <div class="start-menu">
+
+            <img data-img="start-button.png" alt="Start">
+
+            <span>Эхлэх</span>
+
+        </div>
+
+        <div class="taskbar-time" id="clock">
+            12:00
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CHARACTER SELECT -->
+
+<div id="character-screen" class="hidden">
+
+    <h1>ТОГЛОГЧИЙГ СОНГО</h1>
+
+    <p>Адал явдлаа эхлэхийн тулд дүрээ сонгоорой!</p>
+
+    <div class="character-list" id="characterList"></div>
+
+</div>
+
+
+<!-- STORY SCENE -->
+
+<div id="story-screen" class="hidden">
+
+    <img id="sceneBackground" alt="Story background">
+
+    <!-- SELECTED CHARACTER -->
+
+    <img id="storyCharacter" alt="Selected character">
+
+    <!-- STORY TEXT -->
+
+    <div class="story-caption" id="storyCaption">
+        2-р байр
+    </div>
+
+    <!-- NEXT BUTTON -->
+
+    <button id="storyNextButton" class="hidden">
+        Үргэлжлүүлэх →
+    </button>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
